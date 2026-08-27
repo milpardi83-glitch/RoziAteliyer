@@ -15,6 +15,10 @@ interface Props {
   params: { locale: string; slug: string };
 }
 
+export function generateStaticParams() {
+  return [{ locale: 'fa', slug: '__static__' }];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const design = await getDesignBySlug(params.slug);
   if (!design) return {};

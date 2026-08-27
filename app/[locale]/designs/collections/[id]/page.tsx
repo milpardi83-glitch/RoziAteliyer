@@ -30,6 +30,10 @@ interface Props {
   params: { locale: string; id: string };
 }
 
+export function generateStaticParams() {
+  return [{ locale: 'fa', id: '__static__' }];
+}
+
 // =============================================================================
 // Metadata
 // =============================================================================

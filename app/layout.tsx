@@ -1,26 +1,6 @@
 import './globals.css';
 import type { Metadata } from 'next';
-import { Fraunces, Inter, Vazirmatn } from 'next/font/google';
 import { LocaleProvider } from '@/components/locale-provider';
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  variable: '--font-fraunces',
-  display: 'swap',
-});
-
-const vazirmatn = Vazirmatn({
-  subsets: ['arabic'],
-  variable: '--font-vazirmatn',
-  display: 'swap',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://roziatelye.com'),
@@ -36,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={`${inter.variable} ${fraunces.variable} ${vazirmatn.variable} ${inter.className}`}>
+      <body>
         <LocaleProvider locale="fa">{children}</LocaleProvider>
       </body>
     </html>

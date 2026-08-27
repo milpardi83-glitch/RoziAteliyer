@@ -23,6 +23,10 @@ interface Props {
   params: { locale: string; id: string };
 }
 
+export function generateStaticParams() {
+  return [{ locale: 'fa', id: '__static__' }];
+}
+
 export default async function EditDesignPage({ params }: Props) {
   if (!locales.includes(params.locale as Locale)) notFound();
   const locale = params.locale as Locale;

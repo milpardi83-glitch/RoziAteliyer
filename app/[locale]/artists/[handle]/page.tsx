@@ -14,6 +14,10 @@ interface Props {
   params: { locale: string; handle: string };
 }
 
+export function generateStaticParams() {
+  return [{ locale: 'fa', handle: '__static__' }];
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const creator = await getCreatorByHandle(params.handle);
   if (!creator) return {};
